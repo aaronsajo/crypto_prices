@@ -1,0 +1,6 @@
+# sidekiq-cron schedule. Cron expression "* * * * *" == every minute.
+fetch_crypto_prices:
+  cron: "* * * * *"
+  class: "FetchCryptoPriceJob"
+  queue: default
+  description: "Fetch latest crypto prices from CoinGecko every minute"

@@ -1,10 +1,9 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # symbol is constrained to letters/digits/dashes so "/prices/btc-usd" works
+  # and odd paths don't reach the controller.
+  get "/prices/:symbol", to: "prices#show", constraints: { symbol: /[a-zA-Z0-9\-]+/ }
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
-
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Sidekiq Web UI (optional, handy in development)
+  # require "sidekiq/web"
+  # mount Sidekiq::Web => "/sidekiq"
 end
